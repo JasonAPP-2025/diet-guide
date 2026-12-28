@@ -1,0 +1,15 @@
+{
+  "name": "居民膳食指南 · 常见食物营养速查",
+  "short_name": "膳食指南",
+  "description": "常见食物营养速查：五谷、蔬菜瓜果、零食、按季节区分的水果，含核心营养、搭配安全量、不宜人群、误区与缺点，支持全表关键字筛选与离线使用。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7f2",
+  "theme_color": "#2e7d52",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
