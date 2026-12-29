@@ -1,5 +1,5 @@
 // 语音朗读模块：朗读文本由 FOODS 同一行对象派生，默认系统语音、零音频文件（A13）
-import { COLUMNS } from "./data.js?v=1.3";
+import { COLUMNS } from "./data.js?v=1.4";
 
 // 常见系统中文音色的中文显示名；未列出的保留系统原名
 const VOICE_ALIAS = [
