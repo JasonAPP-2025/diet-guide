@@ -6,6 +6,7 @@ import {
   VERSION, FOODS, CATEGORIES, SEASONS, COLUMNS, SOURCES,
   termsOf, getFilteredRows, toCsv
 } from "../js/data.js";
+import { buildSpeechText, normalizeForSpeech, voiceLabel } from "../js/speech.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -124,10 +125,31 @@ check("版本四件套一致且无旧版本残留", () => {
   const html = read("index.html");
   const sw = read("sw.js");
   const app = read("js/app.js");
+  const data = read("js/data.js");
+  assert.equal(VERSION, "1.3", "版本号应为 1.3");
   assert.ok(html.includes(`?v=${VERSION}`), "index.html 版本参数缺失");
   assert.ok(sw.includes(`diet-guide-v${VERSION}`), "sw.js 缓存版本缺失");
   assert.ok(app.includes(`./data.js?v=${VERSION}`), "app.js 数据模块版本缺失");
+  assert.ok(app.includes(`./speech.js?v=${VERSION}`), "app.js 朗读模块版本缺失");
   assert.equal((html.match(/\?v=/g) || []).length, 3, "index.html 应有 3 处 ?v=");
+  assert.equal((data.match(/\?v=1\.2/g) || []).length, 0, "data.js 残留旧版本参数");
+});
+
+check("朗读文本规范化与全 9 列派生（零音频文件）", () => {
+  assert.ok(normalizeForSpeech("成人每次 100–150g").includes("100 至 150 克"));
+  assert.ok(normalizeForSpeech("11–次年1月").includes("11 月至次年 1 月"));
+  assert.ok(normalizeForSpeech("深色占 1/2 以上").includes("二分之一"));
+  assert.ok(normalizeForSpeech("添加糖 4%–8%").includes("百分之 4 至百分之 8"));
+  assert.ok(normalizeForSpeech("β-胡萝卜素、ω-3").includes("贝塔胡萝卜素、欧米伽3"));
+  assert.equal(voiceLabel({ name: "Microsoft Kangkang - Chinese (Simplified, PRC)" }), "康康（男声）");
+  for (const r of FOODS) {
+    const text = buildSpeechText(r);
+    for (const c of COLUMNS) assert.ok(text.includes(c.label.replace(/\s*\/\s*/g, "或") + "："), `${r.name} 缺少列 ${c.label}`);
+    assert.equal(/[–—~～]|\d\s*[-]\s*\d|\d\s*(?:g|kg|mg|ml|kcal)\b|\d\s*[%％]/i.test(text), false,
+      `${r.name} 朗读文本仍有未规范化符号：${text}`);
+  }
+  assert.ok(!read("sw.js").includes(".mp3") && !read("sw.js").includes(".opus"), "不应引入音频文件");
+  assert.ok(read("sw.js").includes("./js/speech.js"), "SW 清单缺少朗读模块");
 });
 
 check("SW 缓存清单覆盖所有运行文件且 manifest 图标存在", () => {
