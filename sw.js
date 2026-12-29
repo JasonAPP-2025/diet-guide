@@ -1,4 +1,4 @@
-const CACHE = 'diet-guide-v1.3';
+const CACHE = 'diet-guide-v1.4';
 const ASSETS = [
   './', './index.html', './manifest.json', './css/app.css',
   './js/app.js', './js/data.js', './js/speech.js', './js/fruit.js', './js/grain.js',
