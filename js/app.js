@@ -1,10 +1,10 @@
 import {
   VERSION, CATEGORIES, SEASONS, CATEGORY_CLASS, COLUMNS, SOURCES,
   FOODS, termsOf, getFilteredRows, toCsv
-} from "./data.js?v=1.3";
+} from "./data.js?v=1.4";
 import {
   createSpeechController, voiceLabel, buildSpeechText
-} from "./speech.js?v=1.3";
+} from "./speech.js?v=1.4";
 
 const state = { cat: "全部", season: "全部", kw: "" };
 const FOOD_BY_NAME = new Map(FOODS.map(r => [r.name, r]));
