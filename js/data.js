@@ -1,16 +1,16 @@
 // 单一真源：汇总九大类食物数据，并提供页面与导出共用的筛选/统计函数（A13）
-import { FRUIT_DATA } from "./fruit.js?v=1.3";
-import { GRAIN_DATA } from "./grain.js?v=1.3";
-import { VEG_DATA } from "./veg.js?v=1.3";
-import { SNACK_DATA } from "./snack.js?v=1.3";
-import { CHEESE_DATA } from "./cheese.js?v=1.3";
-import { DRINK_DATA } from "./drink.js?v=1.3";
-import { AQUA_DATA } from "./aqua.js?v=1.3";
-import { HERB_DATA } from "./herb.js?v=1.3";
-import { FUNGI_DATA } from "./fungi.js?v=1.3";
-import { MEAT_DATA } from "./meat.js?v=1.3";
+import { FRUIT_DATA } from "./fruit.js?v=1.4";
+import { GRAIN_DATA } from "./grain.js?v=1.4";
+import { VEG_DATA } from "./veg.js?v=1.4";
+import { SNACK_DATA } from "./snack.js?v=1.4";
+import { CHEESE_DATA } from "./cheese.js?v=1.4";
+import { DRINK_DATA } from "./drink.js?v=1.4";
+import { AQUA_DATA } from "./aqua.js?v=1.4";
+import { HERB_DATA } from "./herb.js?v=1.4";
+import { FUNGI_DATA } from "./fungi.js?v=1.4";
+import { MEAT_DATA } from "./meat.js?v=1.4";
 
-export const VERSION = "1.3";
+export const VERSION = "1.4";
 export const CATEGORIES = ["全部", "水果", "五谷", "蔬菜瓜果", "零食", "饮料酒水", "水产", "中药", "菌", "肉"];
 export const SEASONS = ["全部", "春", "夏", "秋", "冬"];
 export const CATEGORY_CLASS = {
