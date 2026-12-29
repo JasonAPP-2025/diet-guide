@@ -126,13 +126,25 @@ check("版本四件套一致且无旧版本残留", () => {
   const sw = read("sw.js");
   const app = read("js/app.js");
   const data = read("js/data.js");
-  assert.equal(VERSION, "1.3", "版本号应为 1.3");
+  assert.equal(VERSION, "1.4", "版本号应为 1.4");
   assert.ok(html.includes(`?v=${VERSION}`), "index.html 版本参数缺失");
+  assert.ok(html.includes(`>v${VERSION}<`), "页面版本标签缺失");
   assert.ok(sw.includes(`diet-guide-v${VERSION}`), "sw.js 缓存版本缺失");
   assert.ok(app.includes(`./data.js?v=${VERSION}`), "app.js 数据模块版本缺失");
   assert.ok(app.includes(`./speech.js?v=${VERSION}`), "app.js 朗读模块版本缺失");
   assert.equal((html.match(/\?v=/g) || []).length, 3, "index.html 应有 3 处 ?v=");
-  assert.equal((data.match(/\?v=1\.2/g) || []).length, 0, "data.js 残留旧版本参数");
+  assert.equal((data.match(/\?v=1\.[23]/g) || []).length, 0, "data.js 残留旧版本参数");
+});
+
+check("v1.4 花菇独立条目与菌大类口径", () => {
+  const rows = FOODS.filter(r => r.name === "花菇");
+  assert.equal(rows.length, 1, "花菇应唯一存在");
+  assert.equal(rows[0].cat, "菌", "花菇应归入菌大类");
+  for (const c of COLUMNS) assert.ok(rows[0][c.key].trim().length > 0, `花菇 ${c.key} 为空`);
+  assert.equal(FOODS.filter(r => r.cat === "菌").length, 34, "菌大类应为 34 条");
+  assert.equal(FOODS.length, 368, "全库应为 368 条");
+  assert.equal(getFilteredRows({ cat: "菌", kw: "花菇" }).length, 1, "应按花菇筛选命中");
+  assert.ok(buildSpeechText(rows[0]).includes("食物：花菇"), "花菇朗读文本缺失");
 });
 
 check("朗读文本规范化与全 9 列派生（零音频文件）", () => {
