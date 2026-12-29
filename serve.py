@@ -28,6 +28,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8766
-    with socketserver.TCPServer(("127.0.0.1", port), Handler) as httpd:
+    class Server(socketserver.ThreadingTCPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+        request_queue_size = 64
+
+    with Server(("127.0.0.1", port), Handler) as httpd:
         print(f"serving http://127.0.0.1:{port}/")
         httpd.serve_forever()
