@@ -1,7 +1,7 @@
-const CACHE = 'diet-guide-v1.2';
+const CACHE = 'diet-guide-v1.3';
 const ASSETS = [
   './', './index.html', './manifest.json', './css/app.css',
-  './js/app.js', './js/data.js', './js/fruit.js', './js/grain.js',
+  './js/app.js', './js/data.js', './js/speech.js', './js/fruit.js', './js/grain.js',
   './js/veg.js', './js/snack.js', './js/cheese.js', './js/drink.js',
   './js/aqua.js', './js/herb.js', './js/fungi.js', './js/meat.js',
   './icon-180.png', './icon-192.png', './icon-512.png'
